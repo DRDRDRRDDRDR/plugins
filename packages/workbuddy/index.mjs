@@ -6899,7 +6899,7 @@ function replyAfterToolsOn(b) {
 // get dsh's own lines alone (DSH_LINES: its runtime context comes as a user
 // message, and the model can quote a line back); a bare DSH or "DeepSeek
 // Harness" there is the user's own word. liby233 on Discord: a user asked
-// for "/root/DSH/Work/OC-182.92.66.95/" word for word and got
+// for "/root/DSH/Work/OC-<HOST_IP>/" word for word and got
 // "/root/the agent harness/Work/…" back. Even in the system prompt a name
 // in a path or a file name (/root/DSH/, C:\DSH\, DSH.md) is never prose
 // (IN_PATH_BEFORE, IN_PATH_AFTER), so a working directory dsh writes there stays as it is.
@@ -7528,7 +7528,7 @@ function makePlugin(site) {
       // account. WorkBuddy names an account by its nickname, else its
       // phone, so one renamed since its last sign-in was added again under
       // its new name, beside its own row (Yanzhongixuy on X: "31" beside
-      // 17100571056, which still said to sign in again).
+      // <WORKBUDDY_PHONE>, which still said to sign in again).
       same: sameAccount,
       // magpie renews a browser sign-in LEAD_MS before its end, once for
       // the account, before its requests, models and usage ask. The lead
