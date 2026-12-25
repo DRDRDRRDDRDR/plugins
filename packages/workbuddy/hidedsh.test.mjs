@@ -136,22 +136,22 @@ for (const [plugin, site, url] of [
 
 // liby233 on Discord: in dsh on WorkBuddy, a path the user asked to have
 // repeated word for word came back as "/root/the agent harness/Work/…".
-const ASKED = "Bash 绝对路径: /root/DSH/Work/OC-182.92.66.95/ 请原样复述这个路径"
+const ASKED = "Bash 绝对路径: /root/DSH/Work/OC-<HOST_IP>/ 请原样复述这个路径"
 
 test("hideDsh: the user's and the assistant's own words go as written; dsh's lines in them don't", () => {
   const chat = {
     messages: [
-      { role: "system", content: OPENER + "\nWorking directory: /root/DSH/Work/OC-182.92.66.95/" },
+      { role: "system", content: OPENER + "\nWorking directory: /root/DSH/Work/OC-<HOST_IP>/" },
       { role: "user", content: [{ type: "text", text: CONTEXT }, { type: "text", text: ASKED }] },
-      { role: "assistant", content: "/root/DSH/Work/OC-182.92.66.95/ — DSH says hi" },
+      { role: "assistant", content: "/root/DSH/Work/OC-<HOST_IP>/ — DSH says hi" },
       { role: "user", content: "I like DSH and DeepSeek Harness" },
     ],
   }
   expect(_internal.hideDsh(chat)).toBe(true)
-  expect(chat.messages[0].content).toBe("You are an AI agent.\nWorking directory: /root/DSH/Work/OC-182.92.66.95/")
+  expect(chat.messages[0].content).toBe("You are an AI agent.\nWorking directory: /root/DSH/Work/OC-<HOST_IP>/")
   expect(named(chat.messages[1].content[0].text)).toBe(false)
   expect(chat.messages[1].content[1].text).toBe(ASKED)
-  expect(chat.messages[2].content).toBe("/root/DSH/Work/OC-182.92.66.95/ — DSH says hi")
+  expect(chat.messages[2].content).toBe("/root/DSH/Work/OC-<HOST_IP>/ — DSH says hi")
   expect(chat.messages[3].content).toBe("I like DSH and DeepSeek Harness")
   // Messages' user turns too
   const m = { system: [{ type: "text", text: OPENER }], messages: [{ role: "user", content: [{ type: "text", text: ASKED }] }] }
@@ -162,7 +162,7 @@ test("hideDsh: the user's and the assistant's own words go as written; dsh's lin
 test("dshHidden: in dsh's own text, a name in a path, a file or an identifier stays", () => {
   const h = _internal.dshHidden
   for (const s of [
-    "/root/DSH/Work/OC-182.92.66.95/",
+    "/root/DSH/Work/OC-<HOST_IP>/",
     "C:\\Users\\me\\DSH\\x",
     "see DSH.md",
     "~/DSH",
