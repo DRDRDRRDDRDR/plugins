@@ -7,7 +7,7 @@ import { expect, test } from "bun:test"
 import { WorkBuddyAuthPlugin, WorkBuddyAIAuthPlugin, _internal } from "./index.mjs"
 
 const same = _internal.sameAccount
-const byPhone = { type: "oauth", refresh: "r1", access: "a1", expires: 0, accountId: "17100571056", uid: "u1", domain: "" }
+const byPhone = { type: "oauth", refresh: "r1", access: "a1", expires: 0, accountId: "<WORKBUDDY_PHONE>", uid: "u1", domain: "" }
 const byNick = { type: "oauth", refresh: "r2", access: "a2", expires: 0, accountId: "31", uid: "u1", domain: "" }
 
 test("one uid renamed is one account", () => {
@@ -21,7 +21,7 @@ test("two uids are two accounts, of one name too", () => {
 
 test("a person's team account is not their personal one", () => {
   const team = { ...byNick, accountId: "31 · Acme", enterpriseId: "ent-1" }
-  expect(same(team, { ...team, accountId: "17100571056 · Acme" })).toBe(true)
+  expect(same(team, { ...team, accountId: "<WORKBUDDY_PHONE> · Acme" })).toBe(true)
   expect(same(team, { ...team, enterpriseId: "ent-2" })).toBe(false)
   // saved before teams were told apart: magpie's own rules decide
   expect(same(team, byPhone)).toBeUndefined()
