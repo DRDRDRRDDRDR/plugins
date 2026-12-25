@@ -49,7 +49,7 @@ describe('detector jobs', () => {
     const wb: Model = { ...model, id: 'workbuddy/deepseek-v4.1-flash', provider: 'workbuddy' };
     const accounts = [
       { provider: 'workbuddy', id: '北冥', name: '北冥' },
-      { provider: 'workbuddy', id: 'csmlovenn@gmail.com', name: 'Main seat' },
+      { provider: 'workbuddy', id: 'user@example.com', name: 'Main seat' },
       { provider: 'other', id: 'elsewhere', name: '北冥' },
     ];
     const one = { ...config, targets: [{ model: wb.id, account: '北冥' }] };
@@ -66,18 +66,18 @@ describe('detector jobs', () => {
     );
     expect(byName.results[0].target).toEqual({
       model: wb.id,
-      account: 'csmlovenn@gmail.com',
+      account: 'user@example.com',
       accountName: 'Main seat',
     });
-    expect(byName.config.account).toBe('csmlovenn@gmail.com');
+    expect(byName.config.account).toBe('user@example.com');
     // config.account pins every target that names none
     const shared = createJob(
-      { ...config, account: 'CSMLOVENN@gmail.com', targets: [{ model: wb.id }] },
+      { ...config, account: 'USER@example.com', targets: [{ model: wb.id }] },
       [wb],
       'b',
       accounts,
     );
-    expect(shared.results[0].target.account).toBe('csmlovenn@gmail.com');
+    expect(shared.results[0].target.account).toBe('user@example.com');
     // one the catalog doesn't list is kept as named, with no name made up
     const unknown = createJob(
       { ...config, targets: [{ model: wb.id, account: '南海' }] },
