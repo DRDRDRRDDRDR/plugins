@@ -58,7 +58,7 @@ test('catalog reads cached local and remote subscription accounts without leakin
 test('X-Magpie-Account carries a name that is not ASCII percent-encoded', async () => {
   expect(accountHeader('北冥')).toBe('%E5%8C%97%E5%86%A5');
   expect(decodeURIComponent(accountHeader('北冥'))).toBe('北冥');
-  expect(accountHeader('csmlovenn@gmail.com')).toBe('csmlovenn@gmail.com');
+  expect(accountHeader('user@example.com')).toBe('user@example.com');
   const seen: string[] = [];
   const server = Bun.serve({
     hostname: '127.0.0.1',
