@@ -61,7 +61,7 @@ test('a run pinned to 北冥 reaches Magpie and its job file names the account',
               provider: 'workbuddy',
               name: 'WorkBuddy',
               kind: 'subscription',
-              user: 'csmlovenn@gmail.com',
+              user: 'user@example.com',
             },
           ],
         });
