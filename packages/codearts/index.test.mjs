@@ -4709,7 +4709,7 @@ test("a CodeArts sign-in writes only its own record", async () => {
   const fetcher = async (url) => {
     if (String(url) === x.STS_TOKEN_ENDPOINT) return new Response(stsBody("AK-CODEARTS", oaRefreshToken()), { status: 200 })
     if (String(url).includes("iam.cn-north-4")) {
-      return new Response(JSON.stringify({ user: { phone: "0086-18970098051" } }), { status: 200 })
+      return new Response(JSON.stringify({ user: { phone: "<MYCF711_ACCOUNT>" } }), { status: 200 })
     }
     if (String(url).includes("/v1/claw/client-permission-validate")) return oaMaasAnswer()
     return new Response("{}", { status: 200 })
@@ -4780,7 +4780,7 @@ test("the OfficeAce sign-in writes only its own record", async () => {
   const fetcher = async (url) => {
     if (String(url) === x.STS_TOKEN_ENDPOINT) return new Response(stsBody("AK-OFFICEACE", oaRefreshToken()), { status: 200 })
     if (String(url).includes("iam.cn-north-4")) {
-      return new Response(JSON.stringify({ user: { phone: "0086-18970098051" } }), { status: 200 })
+      return new Response(JSON.stringify({ user: { phone: "<MYCF711_ACCOUNT>" } }), { status: 200 })
     }
     if (String(url).includes("/v1/claw/client-permission-validate")) return oaMaasAnswer()
     return new Response("{}", { status: 200 })
@@ -5094,7 +5094,7 @@ function oneShotSts(urn = "iam::d1:user:hwRestart", tag = "") {
       return new Response(stsBody(`AK-${n}${tag}`, oaRefreshToken({ principal_urn: urn, jti: `S${n + 1}${tag}` })), { status: 200 })
     }
     if (String(url).includes("iam.cn-north-4")) {
-      return new Response(JSON.stringify({ user: { phone: "0086-18970098051" } }), { status: 200 })
+      return new Response(JSON.stringify({ user: { phone: "<MYCF711_ACCOUNT>" } }), { status: 200 })
     }
     if (String(url).includes("/v1/claw/client-permission-validate")) return oaMaasAnswer()
     return new Response("{}", { status: 200 })
@@ -5210,7 +5210,7 @@ test("a new OfficeAce sign-in names the account by the vendor id, not the masked
   oa.seenProviderAccounts.clear()
   const fetcher = async (url) => {
     if (String(url) === x.STS_TOKEN_ENDPOINT) return new Response(JSON.stringify({ credentials: { access_key_id: "AK-N", secret_access_key: "s", security_token: "t", expiration: "2031-01-02T00:00:00Z" }, refresh_token: oaRefreshToken({ principal_urn: "iam::d1:user:hwprobe" }) }), { status: 200 })
-    if (String(url).includes("iam.cn-north-4")) return new Response(JSON.stringify({ user: { phone: "0086-18970098051" } }), { status: 200 })
+    if (String(url).includes("iam.cn-north-4")) return new Response(JSON.stringify({ user: { phone: "<MYCF711_ACCOUNT>" } }), { status: 200 })
     return new Response("{}", { status: 200 })
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "probe-rec-"))
